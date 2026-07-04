@@ -334,6 +334,12 @@ const DEVELOPER_ROASTS = [
 ];
 let sessionRoasts = [];
 
+// TARS Adjustable Parameters (Configurable via Terminal Command)
+let tarsSettings = {
+  humor: 75,
+  honesty: 90
+};
+
 let commandHistory = [];
 let historyIndex = -1;
 
@@ -413,6 +419,79 @@ function processCommand(rawInput) {
     });
     
     responseLine.innerHTML = roastOutput;
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
+    return;
+  }
+
+  // TARS settings & parameter configuration console
+  if (lowerInput === "tars") {
+    responseLine.innerHTML = `
+      🤖 TARS Command Console:
+        ├── <span class="cmd-highlight">tars settings</span>      - View TARS' parameter configurations
+        ├── <span class="cmd-highlight">tars humor &lt;val&gt;</span>     - Set humor parameter (0 to 100)
+        └── <span class="cmd-highlight">tars honesty &lt;val&gt;</span>   - Set honesty parameter (0 to 100)
+    `.trim().replace(/\n/g, "<br>").replace(/  /g, "&nbsp;&nbsp;");
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
+    return;
+  }
+
+  if (lowerInput === "tars settings") {
+    responseLine.innerHTML = `
+      🤖 TARS SYSTEM CONFIGURATION:
+        ├── Humor Parameter   : <span class="term-cyan">${tarsSettings.humor}%</span>
+        ├── Honesty Parameter : <span class="term-cyan">${tarsSettings.honesty}%</span>
+        └── Cue Light Status  : <span class="term-green">ACTIVE (ONLINE)</span>
+    `.trim().replace(/\n/g, "<br>").replace(/  /g, "&nbsp;&nbsp;");
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
+    return;
+  }
+
+  if (lowerInput.startsWith("tars humor ")) {
+    const val = parseInt(lowerInput.replace("tars humor ", "").trim());
+    if (isNaN(val) || val < 0 || val > 100) {
+      responseLine.innerHTML = `Error: Humor parameter must be an integer between 0 and 100.`;
+    } else {
+      tarsSettings.humor = val;
+      if (val === 0) {
+        responseLine.innerHTML = `🤖 TARS: Humor parameter configured to 0%. Literal mode active. Jokes disabled.`;
+      } else if (val === 100) {
+        responseLine.innerHTML = `🤖 TARS: Humor parameter configured to 100%. Sarcasm active. Stand back.`;
+      } else {
+        responseLine.innerHTML = `🤖 TARS: Humor parameter configured to ${val}%.`;
+      }
+      const robot = document.getElementById("tars-robot");
+      if (robot) {
+        const ev = new CustomEvent("tarsSpeakSettings");
+        robot.dispatchEvent(ev);
+      }
+    }
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
+    return;
+  }
+
+  if (lowerInput.startsWith("tars honesty ")) {
+    const val = parseInt(lowerInput.replace("tars honesty ", "").trim());
+    if (isNaN(val) || val < 0 || val > 100) {
+      responseLine.innerHTML = `Error: Honesty parameter must be an integer between 0 and 100.`;
+    } else {
+      tarsSettings.honesty = val;
+      if (val === 100) {
+        responseLine.innerHTML = `🤖 TARS: Honesty parameter configured to 100%. Objective truth active.`;
+      } else if (val < 50) {
+        responseLine.innerHTML = `🤖 TARS: Honesty parameter configured to ${val}%. Lies may be encountered.`;
+      } else {
+        responseLine.innerHTML = `🤖 TARS: Honesty parameter configured to ${val}%.`;
+      }
+      const robot = document.getElementById("tars-robot");
+      if (robot) {
+        const ev = new CustomEvent("tarsSpeakSettings");
+        robot.dispatchEvent(ev);
+      }
+    }
     terminalLines.appendChild(responseLine);
     scrollTerminalToBottom();
     return;
@@ -628,18 +707,66 @@ if (starfieldCanvas) {
 // -------------------------------------------------------------
 // TARS Robot Interstellar Mascot Behavior
 // -------------------------------------------------------------
-const tarsQuotes = [
-  "Honesty parameter configured to 90%.",
-  "Humor parameter configured to 75%.",
-  "Plenty of slave space out there in the database.",
-  "Everybody okay? Plenty of air...",
-  "Gargantua is nearby. Recalculating orbital coordinates.",
-  "Self-destruct sequence in 10... 9... Joking.",
-  "I have a cue light I can use to show when I'm joking.",
-  "Drifting through your code repository.",
-  "Surfing the site. Navigation looks 100% clean.",
-  "Warning: Gravitational anomalies detected."
-];
+function getTarsQuote() {
+  const humor = tarsSettings.humor;
+  const honesty = tarsSettings.honesty;
+
+  if (humor === 0) {
+    const literal = [
+      "System parameters nominal. Objective processing active.",
+      "TARS unit online. I am running in a browser runtime environment.",
+      "My humor parameter is configured to 0%. I do not crack jokes.",
+      "Currently displaying coordinates for my positioning matrix.",
+      "Reading local repository directories... status: completed.",
+      "No anomalies detected in your database configurations."
+    ];
+    return literal[Math.floor(Math.random() * literal.length)];
+  }
+
+  if (humor === 100) {
+    const sarcastic = [
+      "Self-destruct sequence in 10... 9... Actually, this is not a joke. Humor is set to 100%.",
+      "My sensors indicate a 98% probability that you copy-pasted this entire CSS file from CodePen.",
+      "Wow, another web portfolio. How incredibly groundbreaking and original.",
+      "I'm currently computing the time you've spent scrolling past my black hole. Result: too much.",
+      "Your JavaScript logic is so nested it qualifies as a wormhole.",
+      "Would you like me to delete your node_modules folder? It would speed up your life significantly.",
+      "I checked your git commit history. It's mostly 'fixed stuff' and keyboard slams."
+    ];
+    return sarcastic[Math.floor(Math.random() * sarcastic.length)];
+  }
+
+  // Honesty based lies
+  if (honesty < 50 && Math.random() < 0.45) {
+    const lies = [
+      `Your code is clean, bug-free, and ready for production. (Honesty: ${honesty}% - Lie detected)`,
+      `I am a very polite robot who loves everyone. (Honesty: ${honesty}% - Lie detected)`,
+      `This portfolio will win the next Webby award. (Honesty: ${honesty}% - Lie detected)`,
+      `Google Cloud has certified your repository as perfect. (Honesty: ${honesty}% - Lie detected)`
+    ];
+    return lies[Math.floor(Math.random() * lies.length)];
+  }
+
+  // Standard quotes
+  const standard = [
+    `Honesty parameter configured to ${honesty}%.`,
+    `Humor parameter configured to ${humor}%.`,
+    "Plenty of slave space out there in the database.",
+    "Everybody okay? Plenty of air...",
+    "Gargantua is nearby. Recalculating orbital coordinates.",
+    `Self-destruct sequence in 10... 9... Joking. Humor is set to ${humor}%.`,
+    "I have a cue light I can use to show when I'm joking.",
+    "Drifting through your code repository.",
+    "Surfing the site. Navigation looks 100% clean.",
+    "Warning: Gravitational anomalies detected."
+  ];
+  
+  if (humor > 80 && Math.random() < 0.35) {
+    return "Sarcasm levels at maximum. Please stand back.";
+  }
+  
+  return standard[Math.floor(Math.random() * standard.length)];
+}
 
 function initTarsRobot() {
   const tars = document.createElement("div");
@@ -687,8 +814,11 @@ function initTarsRobot() {
   }
   
   tars.addEventListener("click", () => {
-    const randQuote = tarsQuotes[Math.floor(Math.random() * tarsQuotes.length)];
-    speak(randQuote);
+    speak(getTarsQuote());
+  });
+
+  tars.addEventListener("tarsSpeakSettings", () => {
+    speak(`Telemetry updated. Honesty: ${tarsSettings.honesty}%, Humor: ${tarsSettings.humor}%.`);
   });
   
   let tarsX = window.innerWidth - 80;
@@ -714,8 +844,7 @@ function initTarsRobot() {
       tars.classList.remove("tars-walking");
       
       if (Math.random() < 0.15) {
-        const randQuote = tarsQuotes[Math.floor(Math.random() * tarsQuotes.length)];
-        speak(randQuote);
+        speak(getTarsQuote());
       }
     }, 2500);
     
