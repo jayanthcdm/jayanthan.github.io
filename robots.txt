@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jayanthcdm.github.io/jayanthportfolio.github.io/sitemap.xml

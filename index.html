@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 
+
+What are you doing here?! you sneaky developer...
+-->
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#000" />
+  <meta name="description"
+    content="Jayanth Narayanan | Backend Python Developer & FOSS Enthusiast. Specializing in Python, FastAPI, Flask, REST APIs, Linux, AWS, Docker, and AI/Machine Learning models." />
+  <meta name="keywords"
+    content="Jayanth Narayanan, Python Developer, Backend Developer, FastAPI, Flask, AWS, Linux, FOSS, Open Source, Machine Learning, Deepfake Detection, NLP, Software Engineer" />
+  <meta name="author" content="Jayanth Narayanan" />
+  
+  <!-- Canonical & Social Meta -->
+  <link rel="canonical" href="https://jayanthcdm.github.io/jayanthportfolio.github.io/" />
+  <meta property="og:image" content="https://jayanthcdm.github.io/jayanthportfolio.github.io/src/png/Preview-card-min.png" />
+  <meta property="og:title" content="Jayanth Narayanan | Backend Python Developer & AI Engineer" />
+  <meta property="og:description"
+    content="Computer Science Engineering graduate specializing in Python backend development, REST APIs, Linux automation, and Machine Learning models." />
+  <meta property="og:url" content="https://jayanthcdm.github.io/jayanthportfolio.github.io/" />
+  <meta property="og:site_name" content="Jayanth Narayanan Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Jayanth" />
+  <meta name="twitter:title" content="Jayanth Narayanan | Backend Python Developer & AI Engineer" />
+  <meta name="twitter:description"
+    content="Computer Science Engineering graduate specializing in Python backend development, REST APIs, Linux automation, and Machine Learning models." />
+  <meta name="twitter:image" content="https://jayanthcdm.github.io/jayanthportfolio.github.io/src/png/Preview-card-min.png" />
+  
+  <title>Jayanth Narayanan | Backend Developer & FOSS Enthusiast</title>
+  <link rel="icon" type="image/x-icon" href="src/png/main-favicon.png" />
+  
+  <!-- aos cdn -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <!-- stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- google fonts-->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fira+Code&family=JetBrains+Mono&family=Source+Code+Pro&family=Inter:wght@300;400;500;600;700&display=swap" />
+
+  <!-- Structured Data Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jayanth Narayanan",
+    "url": "https://jayanthcdm.github.io/jayanthportfolio.github.io/",
+    "sameAs": [
+      "https://github.com/jayanthcdm",
+      "https://www.linkedin.com/in/jayanthnarayanan12"
+    ],
+    "jobTitle": "Backend Developer & AI Specialist",
+    "knowsAbout": [
+      "Python",
+      "FastAPI",
+      "Flask",
+      "REST APIs",
+      "Machine Learning",
+      "Deep Learning",
+      "NLP",
+      "Linux Administration",
+      "Docker",
+      "Git",
+      "SQL",
+      "AWS Fundamentals"
+    ],
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "Krishnasamy College of Engineering & Technology"
+    }
+  }
+  </script>
+
+<body class="body">
+  <canvas id="starfield"></canvas>
+  <noscript>Allow Javascript</noscript>
+
+  <!-- Static Background Black Hole (Gargantua) -->
+  <div class="bg-blackhole-container" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 200 200">
+      <defs>
+        <!-- Doppler Beaming Accretion Disk Gradients (Hot left side, dim red right side) -->
+        <linearGradient id="bh-doppler-front" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(255, 60, 0, 0)"/>
+          <stop offset="12%" stop-color="rgba(255, 120, 0, 0.4)"/>
+          <stop offset="34%" stop-color="rgba(255, 230, 150, 0.95)"/>
+          <stop offset="41%" stop-color="rgba(255, 255, 255, 1)"/>
+          <stop offset="50%" stop-color="rgba(255, 200, 80, 0.9)"/>
+          <stop offset="68%" stop-color="rgba(255, 100, 0, 0.6)"/>
+          <stop offset="100%" stop-color="rgba(200, 40, 0, 0)"/>
+        </linearGradient>
+
+        <linearGradient id="bh-doppler-halo" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(255, 60, 0, 0.1)"/>
+          <stop offset="28%" stop-color="rgba(255, 210, 100, 0.75)"/>
+          <stop offset="38%" stop-color="rgba(255, 255, 255, 0.95)"/>
+          <stop offset="52%" stop-color="rgba(255, 160, 20, 0.7)"/>
+          <stop offset="78%" stop-color="rgba(240, 70, 0, 0.4)"/>
+          <stop offset="100%" stop-color="rgba(150, 20, 0, 0.05)"/>
+        </linearGradient>
+
+        <!-- Advanced blur/glow filters to create dust texture and gravitational lensing soft gas -->
+        <filter id="ultra-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="8" result="glow1"/>
+          <feGaussianBlur stdDeviation="3.5" result="glow2"/>
+          <feMerge>
+            <feMergeNode in="glow1"/>
+            <feMergeNode in="glow2"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        
+        <filter id="lens-blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+      </defs>
+
+      <!-- 1. Gravitational lensing halo background (vertical warped ring) -->
+      <g filter="url(#ultra-glow)" transform="rotate(-6, 100, 100)">
+        <!-- Outer halo -->
+        <ellipse cx="99" cy="99" rx="66" ry="66" fill="none" stroke="url(#bh-doppler-halo)" stroke-width="10" opacity="0.8"/>
+        <!-- Inner hot lensed ring -->
+        <ellipse cx="99.5" cy="99.5" rx="54" ry="54" fill="none" stroke="url(#bh-doppler-halo)" stroke-width="4.5" opacity="0.9"/>
+        <!-- Outermost soft warp -->
+        <ellipse cx="98.5" cy="98.5" rx="76" ry="76" fill="none" stroke="rgba(255, 80, 0, 0.15)" stroke-width="14" filter="url(#lens-blur)"/>
+      </g>
+
+      <!-- 2. Dark Event Horizon Sphere (sharp dark shadow) -->
+      <circle cx="100" cy="100" r="34" fill="#010102" filter="drop-shadow(0 0 5px rgba(0, 0, 0, 0.95))"/>
+
+      <!-- 3. Scientific Photon Sphere border (thin bright orbit line just at horizon boundary) -->
+      <circle cx="100" cy="100" r="35" fill="none" stroke="rgba(255, 235, 170, 0.45)" stroke-width="0.8" filter="url(#ultra-glow)"/>
+
+      <!-- 4. Front Accretion Disk crossing the horizon (with Doppler asymmetry) -->
+      <g filter="url(#ultra-glow)">
+        <!-- Main dust lanes -->
+        <ellipse cx="100" cy="100" rx="98" ry="13" fill="url(#bh-doppler-front)" opacity="0.85"/>
+        <!-- Hot inner ring core -->
+        <ellipse cx="100" cy="100" rx="88" ry="7.5" fill="url(#bh-doppler-front)" opacity="0.95"/>
+        <!-- Brightest central line -->
+        <line x1="8" y1="100" x2="192" y2="100" stroke="url(#bh-doppler-front)" stroke-width="2"/>
+      </g>
+
+      <!-- 5. Secondary faint warp line mimicking the Einstein ring -->
+      <ellipse cx="100" cy="100" rx="82" ry="28" fill="none" stroke="rgba(255, 100, 0, 0.2)" stroke-width="2.5" filter="url(#lens-blur)" transform="rotate(8, 100, 100)"/>
+    </svg>
+  </div>
+
+
+  <header>
+    <div class="cursor-inner" id="cursor-inner"></div>
+    <div class="cursor-outer" id="cursor-outer"></div>
+
+    <div class="navbar" id="navbar">
+      <a href="#home" class="navbar-logo" aria-label="Tux logo">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Tux" class="tux-logo" />
+      </a>
+      <div class="navbar-tabs" id="navbar-tabs">
+        <ul class="navbar-tabs-ul" id="navbar-tabs-ul">
+          <li class="home activeThistab navbar-tabs-li" data-aos="fade-down" data-aos-delay="100">
+            <a href="#home" tabindex="0" aria-label="Home menu button">~/home</a>
+          </li>
+
+          <li class="about navbar-tabs-li" data-aos="fade-down" data-aos-delay="200">
+            <a href="#about" aria-label="about menu button">@whoami</a>
+          </li>
+
+          <li class="experience navbar-tabs-li" data-aos="fade-down" data-aos-delay="300">
+            <a href="#experience" aria-label="experience menu button">~/experience</a>
+          </li>
+
+          <li class="skills navbar-tabs-li" data-aos="fade-down" data-aos-delay="400">
+            <a href="#skills" aria-label="skills menu button">~/skills</a>
+          </li>
+
+          <li class="projects navbar-tabs-li" data-aos="fade-down" data-aos-delay="500">
+            <a href="#projects" aria-label="projects menu button">~/projects</a>
+          </li>
+
+          <li class="education navbar-tabs-li" data-aos="fade-down" data-aos-delay="600">
+            <a href="#education" aria-label="education menu button">~/education</a>
+          </li>
+
+          <li class="certifications navbar-tabs-li" data-aos="fade-down" data-aos-delay="700">
+            <a href="#certifications" aria-label="certifications menu button">~/certs</a>
+          </li>
+
+          <li class="achievements navbar-tabs-li" data-aos="fade-down" data-aos-delay="800">
+            <a href="#achievements" aria-label="achievements menu button">~/honors</a>
+          </li>
+          <div class="nav-indicator" id="nav-indicator"></div>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <!-- header ends here -->
+
+  <main>
+    <!-- hamburger -->
+    <div class="hamburger" id="hamburger" data-aos="fade">
+      <div class="hamburgerbase">
+        <a href="#home" class="mobile-navbar-logo" aria-label="Tux logo">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Tux" class="tux-logo" />
+        </a>
+        <button id="hamburger-button" onclick="hamburgerMenu()" tabindex="0" aria-label="Menu Button">
+          <span class="burger-bar" id="burger-bar1"></span>
+          <span class="burger-bar" id="burger-bar2"></span>
+          <span class="burger-bar" id="burger-bar3"></span>
+        </button>
+      </div>
+    </div>
+    <!-- hamburger -->
+    <div class="mobiletogglemenu" id="mobiletogglemenu">
+      <ul class="mobile-navbar-tabs-ul" id="mobile-ul">
+        <li id="home-mobile-tab" class="mobile-navbar-tabs-li home activeThismobiletab" onclick="hidemenubyli()">
+          <a href="#home" tabindex="0" aria-label="Home menu button">
+            &#60;/Home&#62;
+          </a>
+        </li>
+
+        <li id="aboutme-mobile-tab" class="mobile-navbar-tabs-li about" onclick="hidemenubyli()">
+          <a href="#about" tabindex="0" aria-label="about menu button">
+            &#60;/WhoAmI&#62;
+          </a>
+        </li>
+        <li id="experience-mobile-tab" class="mobile-navbar-tabs-li experience" onclick="hidemenubyli()">
+          <a href="#experience" tabindex="0" aria-label="experience menu button">
+            &#60;/Experience&#62;
+          </a>
+        </li>
+        <li id="skills-mobile-tab" class="mobile-navbar-tabs-li skills" onclick="hidemenubyli()">
+          <a href="#skills" tabindex="0" aria-label="skills menu button">
+            &#60;/Skills&#62;
+          </a>
+        </li>
+        <li id="projects-mobile-tab" class="mobile-navbar-tabs-li projects" onclick="hidemenubyli()">
+          <a href="#projects" tabindex="0" aria-label="projects menu button">
+            &#60;/Projects&#62;
+          </a>
+        </li>
+        <li id="education-mobile-tab" class="mobile-navbar-tabs-li education" onclick="hidemenubyli()">
+          <a href="#education" tabindex="0" aria-label="education menu button">
+            &#60;/Education&#62;
+          </a>
+        </li>
+        <li id="certifications-mobile-tab" class="mobile-navbar-tabs-li certifications" onclick="hidemenubyli()">
+          <a href="#certifications" tabindex="0" aria-label="certifications menu button">
+            &#60;/Certifications&#62;
+          </a>
+        </li>
+        <li id="achievements-mobile-tab" class="mobile-navbar-tabs-li achievements" onclick="hidemenubyli()">
+          <a href="#achievements" tabindex="0" aria-label="achievements menu button">
+            &#60;/Achievements&#62;
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!-- mobile toggle menu ends -->
+
+    <section class="landing-page-container" id="home">
+      <div class="text-content" style="margin-top: 100px;">
+        <article id="hello-friend" data-aos="fade-up" data-aos-delay="0">
+          <p class="jello">$</p>
+          <p class="jello jello-space">&nbsp;</p>
+          <p class="jello">e</p>
+          <p class="jello">c</p>
+          <p class="jello">h</p>
+          <p class="jello">o</p>
+          <p class="jello font-mono-only jello-space">&nbsp;</p>
+          <p class="jello">"</p>
+          <p class="jello">H</p>
+          <p class="jello">i</p>
+          <p class="jello">_</p>
+          <p class="jello">T</p>
+          <p class="jello">h</p>
+          <p class="jello">e</p>
+          <p class="jello">r</p>
+          <p class="jello">e</p>
+          <p class="jello">!</p>
+          <p class="jello">"</p>
+        </article>
+        <article id="name" data-aos="fade-up" data-aos-delay="200">
+          <p class="jello">I</p>
+          <p class="jello">'</p>
+          <p class="jello">m</p>
+          <p class="jello jello-space">&nbsp;</p>
+          <p class="jello">J</p>
+          <p class="jello">a</p>
+          <p class="jello">y</p>
+          <p class="jello">a</p>
+          <p class="jello">n</p>
+          <p class="jello">t</p>
+          <p class="jello">h</p>
+          <p class="jello jello-space">&nbsp;</p>
+          <p class="jello">N</p>
+          <p class="jello">a</p>
+          <p class="jello">r</p>
+          <p class="jello">a</p>
+          <p class="jello">y</p>
+          <p class="jello">a</p>
+          <p class="jello">n</p>
+          <p class="jello">a</p>
+          <p class="jello">n</p>
+        </article>
+
+        <article id="work" data-aos="fade-up" data-aos-delay="400">
+          <div>
+            <p class="jello">P</p>
+            <p class="jello">y</p>
+            <p class="jello">t</p>
+            <p class="jello">h</p>
+            <p class="jello">o</p>
+            <p class="jello">n</p>
+          </div>
+          <div>
+            <p class="jello">D</p>
+            <p class="jello">e</p>
+            <p class="jello">v</p>
+            <p class="jello">e</p>
+            <p class="jello">l</p>
+            <p class="jello">o</p>
+            <p class="jello">p</p>
+            <p class="jello">e</p>
+            <p class="jello">r</p>
+          </div>
+          <div>
+            <p class="jello">&</p>
+          </div>
+          <div>
+            <p class="jello">F</p>
+            <p class="jello">O</p>
+            <p class="jello">S</p>
+            <p class="jello">S</p>
+          </div>
+          <div>
+            <p class="jello">E</p>
+            <p class="jello">n</p>
+            <p class="jello">t</p>
+            <p class="jello">h</p>
+            <p class="jello">u</p>
+            <p class="jello">s</p>
+            <p class="jello">i</p>
+            <p class="jello">a</p>
+            <p class="jello">s</p>
+            <p class="jello">t</p>
+          </div>
+        </article>
+        <p id="info-para" data-aos="fade-up" data-aos-delay="600">
+          Computer Science Engineering graduate specializing in Python backend development, API design, automation workflows, and AI applications. Passionate advocate for GNU/Linux and open source collaboration.
+        </p>
+        <div class="contact-btn-div" data-aos="fade-up" data-aos-delay="800">
+          <a href="mailto:jayanth.cse@outlook.com" tabindex="-1">
+            <button class="letsTalkBtn">
+              <p class="letsTalkBtn-text">Let's Connect!</p>
+              <span class="letsTalkBtn-BG"></span>
+            </button>
+          </a>
+          <div class="setting-container" id="setting-container">
+            <input type="checkbox" id="switchforsetting" onclick="settingtoggle()" />
+
+            <label for="switchforsetting" class="needtobeinvert" id="labelforsetting" tabindex="0"
+              aria-label="settings for sound and appearance"></label>
+
+            <div class="visualmodetogglebuttoncontainer" id="visualmodetogglebuttoncontainer">
+              <input type="checkbox" id="switchforvisualmode" onclick="visualmode()" />
+              <label for="switchforvisualmode" id="labelforvisualmode" tabindex="0"
+                aria-label="switch appearance"></label>
+            </div>
+
+            <div class="soundtogglebuttoncontainer" id="soundtogglebuttoncontainer">
+              <input type="checkbox" id="switchforsound" onclick="playpause()" />
+              <label for="switchforsound" id="labelforsound" tabindex="0" aria-label="switch sound"
+                class="needtobeinvert"></label>
+            </div>
+          </div>
+          <!-- setting div ends -->
+        </div>
+        <!-- contact-btn-div -->
+      </div>
+      <!-- contact-btn-div ends -->
+
+      <!-- Interactive Terminal Emulator -->
+      <div class="terminal-wrapper" data-aos="fade-left" data-aos-delay="600">
+        <div class="terminal-header">
+          <div class="terminal-buttons">
+            <span class="term-btn term-close"></span>
+            <span class="term-btn term-minimize"></span>
+            <span class="term-btn term-expand"></span>
+          </div>
+          <div class="terminal-title">guest@jayanth-portfolio: ~</div>
+        </div>
+        <div class="terminal-body" id="terminal-container">
+          <div class="terminal-welcome">
+            <p class="term-green">Jayanth OS [Version 1.0.0]</p>
+            <p class="term-gray">(c) 2026 Jayanth Narayanan. FOSS Developer.</p>
+            <br>
+            <p>Type <span class="cmd-highlight">'help'</span> for a list of commands.</p>
+            <p>Type <span class="cmd-highlight">'themes'</span> to change the style.</p>
+            <br>
+          </div>
+          <div id="terminal-lines" aria-live="polite" aria-atomic="false"></div>
+          <div class="terminal-input-line">
+            <span class="term-prompt">guest@jayanth-portfolio:~$</span>
+            <input type="text" id="terminal-input-field" autocomplete="off" placeholder="type a command..." />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- landing page ends here -->
+    <section class="about-section-container" id="about" data-aos="fade-up">
+      <div class="about-section">
+        <div class="section-heading">
+          <h2 class="section-heading-article" tabindex="0" aria-label="About me heading">
+            $ whoami
+          </h2>
+        </div>
+
+        <div class="info-dp-section">
+          <div class="about-info" style="width: 100%;">
+            <p tabindex="0">
+              Hi! I'm Jayanth Narayanan, a Computer Science Engineering graduate specializing in Python backend engineering and AI applications. I design robust data workflows, build RESTful APIs, and deploy machine learning models using TensorFlow, Scikit-learn, and NLP architectures.
+            </p>
+            <br />
+            <p tabindex="0">
+              My technical foundations span Python, SQL, Java, and C, with strong core knowledge of Object-Oriented Programming, Operating Systems, Networking, Linux Administration, and Database Management Systems. I manage containerized projects using Docker and orchestrate full project lifecycles using Git and GitHub workflows.
+            </p>
+            <br />
+            <p tabindex="0">
+              As an active GNU/Linux and FOSS enthusiast, I have spent over 3 years contributing to open-source community initiatives with the Cuddalore Linux Users Group, organizing technical workshops and advocating for open collaboration and engineering excellence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- about section ends  -->
+
+    <!-- experience section -->
+    <section class="experience-section-container" id="experience" data-aos="fade-up">
+      <div class="projects-section">
+        <div class="section-heading">
+          <h2 class="section-heading-article" tabindex="0" aria-label="experience heading">
+            $ cat experience.txt
+          </h2>
+        </div>
+        <div class="experience-grid">
+          
+          <div class="project-card" data-aos="fade-up">
+            <div class="project-card-header">
+              <span class="project-folder-icon">💼</span>
+              <span style="font-size: 1.3rem; color: var(--color-light-blue); font-family: 'JetBrains Mono', monospace;">Jun 2025 – Oct 2025</span>
+            </div>
+            <h3 class="project-title" tabindex="0">Blastout Solutions</h3>
+            <p style="font-size: 1.5rem; color: var(--color-white); margin-top: -10px; font-weight: 500;">Python Developer Intern</p>
+            <ul style="color: var(--color-gray); font-size: 1.4rem; line-height: 1.6; margin-left: 20px; list-style-type: square;">
+              <li>Engineered automated data workflows using Python scripts, reducing manual processing time and improving operational efficiency.</li>
+              <li>Developed and integrated RESTful APIs to enable seamless communication between internal systems and third-party services.</li>
+              <li>Designed and maintained MySQL database schemas to ensure data integrity and optimal query performance.</li>
+              <li>Managed full project lifecycle using Git version control — branching, merging, and collaborative code reviews.</li>
+            </ul>
+            <div class="project-tech" style="margin-top: auto;">
+              <span>Python</span>
+              <span>Flask</span>
+              <span>REST APIs</span>
+              <span>MySQL</span>
+              <span>Git</span>
+              <span>Docker</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card-header">
+              <span class="project-folder-icon">🤝</span>
+              <span style="font-size: 1.3rem; color: var(--color-light-blue); font-family: 'JetBrains Mono', monospace;">Dec 2022 – Present</span>
+            </div>
+            <h3 class="project-title" tabindex="0">GNU Linux Users Group</h3>
+            <p style="font-size: 1.5rem; color: var(--color-white); margin-top: -10px; font-weight: 500;">Community Volunteer</p>
+            <ul style="color: var(--color-gray); font-size: 1.4rem; line-height: 1.6; margin-left: 20px; list-style-type: square;">
+              <li>Contributed to open-source Linux community initiatives and technical workshops for 3+ years, deepening systems-level programming expertise.</li>
+              <li>Collaborated with developers across the Tamil Nadu Linux community to promote FOSS tools, custom shells, and best scripting practices.</li>
+              <li>Organized hands-on Linux administration and deployment tutorials for students.</li>
+            </ul>
+            <div class="project-tech" style="margin-top: auto;">
+              <span>GNU/Linux</span>
+              <span>Bash</span>
+              <span>VCS / Git</span>
+              <span>FOSS</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section-container" id="skills">
+      <div class="skills-section">
+        <div class="section-heading" data-aos="fade-up">
+          <h2 class="section-heading-article" tabindex="0" aria-label="skills heading">
+            $ ls skills/
+          </h2>
+        </div>
+
+        <div class="frontend-dev-section" style="margin-bottom: 40px;">
+          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0">
+            Programming Languages & Databases
+          </h3>
+          <ul class="tech-stack-wrapper">
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" class="tech-stack-logo" />
+              <span class="tooltip">Python</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="SQL / MySQL" class="tech-stack-logo" />
+              <span class="tooltip">MySQL / SQL</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" class="tech-stack-logo" />
+              <span class="tooltip">Java</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C" class="tech-stack-logo" />
+              <span class="tooltip">C</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="frontend-dev-section" style="margin-bottom: 40px;">
+          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0">
+            Backend Development & Frameworks
+          </h3>
+          <ul class="tech-stack-wrapper">
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg" alt="Flask" class="tech-stack-logo" />
+              <span class="tooltip">Flask</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg" alt="FastAPI" class="tech-stack-logo" />
+              <span class="tooltip">FastAPI</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/django/django-plain.svg" alt="Django" class="tech-stack-logo" />
+              <span class="tooltip">Django</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="frontend-dev-section" style="margin-bottom: 40px;">
+          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0">
+            AI & Machine Learning
+          </h3>
+          <ul class="tech-stack-wrapper">
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow" class="tech-stack-logo" />
+              <span class="tooltip">TensorFlow</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/opencv/opencv-original.svg" alt="OpenCV" class="tech-stack-logo" />
+              <span class="tooltip">OpenCV</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="frontend-dev-section">
+          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0">
+            Cloud, DevOps & Systems
+          </h3>
+          <ul class="tech-stack-wrapper">
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS" class="tech-stack-logo" style="filter: invert(1); opacity: 0.8;" />
+              <span class="tooltip">AWS Fundamentals</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg" alt="GCP" class="tech-stack-logo" />
+              <span class="tooltip">GCP</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" class="tech-stack-logo" />
+              <span class="tooltip">Kubernetes</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" class="tech-stack-logo" />
+              <span class="tooltip">Docker</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux" class="tech-stack-logo" />
+              <span class="tooltip">GNU/Linux</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git" class="tech-stack-logo" />
+              <span class="tooltip">Git</span>
+            </li>
+          </ul>
+        </div>
+    </section>
+
+    <!-- projects section -->
+    <section class="projects-section-container" id="projects">
+      <div class="projects-section">
+        <div class="section-heading" data-aos="fade-up">
+          <h2 class="section-heading-article" tabindex="0" aria-label="projects heading">
+            $ ls projects/
+          </h2>
+        </div>
+        <div class="projects-grid-wrapper">
+          
+          <div class="project-card" data-aos="fade-up">
+            <div class="project-card-header">
+              <span class="project-folder-icon">📂</span>
+              <div class="project-links">
+                <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="needtobeinvert">
+                  <svg viewBox="0 0 24 24" class="project-link-svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title" tabindex="0">Spam Email Detection</h3>
+            <p class="project-desc" tabindex="0">
+              An end-to-end Natural Language Processing (NLP) pipeline built to detect spam emails with high classification accuracy.
+            </p>
+            <div style="color: var(--color-gray); font-size: 1.3rem; line-height: 1.5; display: flex; flex-direction: column; gap: 8px;">
+              <div><strong>Problem:</strong> Sifting out junk messages to secure user inboxes from phishing and clutter.</div>
+              <div><strong>Solution:</strong> Built text preprocessing scripts (tokenization, stemming, stop-word removal) and a Naive Bayes classifier.</div>
+              <div><strong>Outcome:</strong> Achieved high precision classification using TF-IDF vectorization.</div>
+            </div>
+            <div class="project-tech" style="margin-top: auto;">
+              <span>Python</span>
+              <span>Scikit-learn</span>
+              <span>NLP</span>
+              <span>TF-IDF</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card-header">
+              <span class="project-folder-icon">📂</span>
+              <div class="project-links">
+                <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="needtobeinvert">
+                  <svg viewBox="0 0 24 24" class="project-link-svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title" tabindex="0">Amazon Price Tracker</h3>
+            <p class="project-desc" tabindex="0">
+              An automated scraper and tracker designed to monitor e-commerce pricing thresholds and alert users in real time.
+            </p>
+            <div style="color: var(--color-gray); font-size: 1.3rem; line-height: 1.5; display: flex; flex-direction: column; gap: 8px;">
+              <div><strong>Problem:</strong> Manually checking product page price changes is inefficient.</div>
+              <div><strong>Solution:</strong> Built a parser utilizing BeautifulSoup4 and Requests that queries product pages every 6 hours.</div>
+              <div><strong>Outcome:</strong> Seamlessly dispatches SMTP-based email alerts via Gmail when prices cross the target threshold.</div>
+            </div>
+            <div class="project-tech" style="margin-top: auto;">
+              <span>Python</span>
+              <span>BeautifulSoup4</span>
+              <span>Requests</span>
+              <span>SMTP</span>
+              <span>React</span>
+            </div>
+          </div>
+
+          <div class="project-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="project-card-header">
+              <span class="project-folder-icon">📂</span>
+              <div class="project-links">
+                <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="needtobeinvert">
+                  <svg viewBox="0 0 24 24" class="project-link-svg"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title" tabindex="0">Deepfake Detection</h3>
+            <p class="project-desc" tabindex="0">
+              An AI-powered video analytics pipeline designed to detect facial manipulation and digital deepfakes.
+            </p>
+            <div style="color: var(--color-gray); font-size: 1.3rem; line-height: 1.5; display: flex; flex-direction: column; gap: 8px;">
+              <div><strong>Problem:</strong> AI-generated face modifications pose high threats of misinformation and identity theft.</div>
+              <div><strong>Solution:</strong> Deployed a combined CNN and LSTM spatial-temporal deep learning network.</div>
+              <div><strong>Outcome:</strong> Captures artifact irregularities across frame transitions with high confidence.</div>
+            </div>
+            <div class="project-tech" style="margin-top: auto;">
+              <span>Python</span>
+              <span>TensorFlow</span>
+              <span>OpenCV</span>
+              <span>CNN + LSTM</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION MODULE ==================== -->
+    <section class="education-section-container" id="education" data-aos="fade-up">
+      <div class="projects-section">
+        <div class="section-heading">
+          <h2 class="section-heading-article" tabindex="0" aria-label="education heading">
+            $ cat education.txt
+          </h2>
+        </div>
+        <div class="experience-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto; width: 100%;">
+          
+          <div class="project-card text-font-inter" data-aos="fade-up">
+            <div class="project-card-header">
+              <span class="project-folder-icon">🎓</span>
+              <span class="card-date-badge">2022 – 2026</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">Bachelor of Engineering in Computer Science</h3>
+            <p class="card-subtitle-inter" tabindex="0">Krishnasamy College of Engineering & Technology</p>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Rigorous academic coursework and practical project implementations covering core software engineering, databases, object-oriented concepts, networking, and system-level operations.
+            </p>
+            <p class="project-desc card-desc-inter" tabindex="0" style="margin-top: 8px; font-size: 1.3rem;">
+              <strong>Core Coursework:</strong> Database Management Systems (DBMS), Operating Systems (OS), Computer Networks, Design and Analysis of Algorithms, Object-Oriented Analysis & Design.
+            </p>
+            <div class="project-tech" style="margin-top: 15px;">
+              <span>CGPA: 7.44 / 10.0</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATIONS MODULE ==================== -->
+    <section class="certifications-section-container" id="certifications" data-aos="fade-up">
+      <div class="projects-section">
+        <div class="section-heading">
+          <h2 class="section-heading-article" tabindex="0" aria-label="certifications heading">
+            $ ls certifications/
+          </h2>
+        </div>
+        <div class="projects-grid-wrapper">
+          
+          <div class="project-card text-font-inter" data-aos="fade-up">
+            <div class="project-card-header">
+              <span class="project-folder-icon">☁️</span>
+              <span class="card-date-badge">Cloud</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">Google Cloud Engineering</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Focuses on infrastructure design, scaling workloads, and managing cloud storage and services on GCP.
+            </p>
+            <a href="https://www.skills.google/public_profiles/b66ae190-8903-4994-a304-87ddd1fe0f0e/badges/20051669?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share" target="_blank" rel="noopener noreferrer" style="font-size: 1.25rem; color: var(--color-light-blue); margin-top: auto; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline;">Verify Credential ↗</a>
+          </div>
+
+          <div class="project-card text-font-inter" data-aos="fade-up" data-aos-delay="100">
+            <div class="project-card-header">
+              <span class="project-folder-icon">☸️</span>
+              <span class="card-date-badge">DevOps</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">Kubernetes</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Orchestrating container services, scaling container clusters, and configuring active cloud-native application setups.
+            </p>
+            <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" style="font-size: 1.25rem; color: var(--color-light-blue); margin-top: auto; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline;">Verify Credential ↗</a>
+          </div>
+
+          <div class="project-card text-font-inter" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card-header">
+              <span class="project-folder-icon">🧠</span>
+              <span class="card-date-badge">NPTEL</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">Introduction to Machine Learning</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Theoretical foundations of regression, neural networks, support vector machines, and classification architectures.
+            </p>
+            <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" style="font-size: 1.25rem; color: var(--color-light-blue); margin-top: auto; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline;">Verify Credential ↗</a>
+          </div>
+
+          <div class="project-card text-font-inter" data-aos="fade-up" data-aos-delay="300">
+            <div class="project-card-header">
+              <span class="project-folder-icon">🤖</span>
+              <span class="card-date-badge">AI</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">Large Language Models (LLMs)</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Active workshop training on prompt setups, foundational models, LLM APIs, and fine-tuning sequences.
+            </p>
+            <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" style="font-size: 1.25rem; color: var(--color-light-blue); margin-top: auto; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline;">Verify Credential ↗</a>
+          </div>
+
+          <div class="project-card text-font-inter" data-aos="fade-up" data-aos-delay="400">
+            <div class="project-card-header">
+              <span class="project-folder-icon">⚙️</span>
+              <span class="card-date-badge">Cognizant</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">AI Job Simulation</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Completed business scenario cases simulating intelligent backend tasks, data analysis, and predictive model layouts.
+            </p>
+            <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" style="font-size: 1.25rem; color: var(--color-light-blue); margin-top: auto; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline;">Verify Credential ↗</a>
+          </div>
+
+          <div class="project-card text-font-inter" data-aos="fade-up" data-aos-delay="500">
+            <div class="project-card-header">
+              <span class="project-folder-icon">🐍</span>
+              <span class="card-date-badge">Python</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">Introduction to Python</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Fundamental logic structures, modular functions, data structures, and script automation layouts.
+            </p>
+            <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" style="font-size: 1.25rem; color: var(--color-light-blue); margin-top: auto; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline;">Verify Credential ↗</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS MODULE ==================== -->
+    <section class="achievements-section-container" id="achievements" data-aos="fade-up">
+      <div class="projects-section">
+        <div class="section-heading">
+          <h2 class="section-heading-article" tabindex="0" aria-label="achievements heading">
+            $ cat achievements.txt
+          </h2>
+        </div>
+        <div class="projects-grid-wrapper">
+          
+          <div class="project-card text-font-inter" data-aos="fade-up">
+            <div class="project-card-header">
+              <span class="project-folder-icon">🏆</span>
+              <span class="card-date-badge">Award</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">Young Scientist Award</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Awarded for designing and developing an Arduino-based probe using recycled materials, demonstrating innovation, problem solving, and sustainable engineering principles.
+            </p>
+          </div>
+
+          <div class="project-card text-font-inter" data-aos="fade-up" data-aos-delay="100">
+            <div class="project-card-header">
+              <span class="project-folder-icon">💻</span>
+              <span class="card-date-badge">2025</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">CodeWave 2025</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Secured 2nd Prize Award (including memento and trophy) in the Bug Hunting and Rapid Prototyping Competition.
+            </p>
+          </div>
+
+          <div class="project-card text-font-inter" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card-header">
+              <span class="project-folder-icon">👥</span>
+              <span class="card-date-badge">Leadership</span>
+            </div>
+            <h3 class="project-title card-title-inter" tabindex="0">College Tech Club</h3>
+            <p class="project-desc card-desc-inter" tabindex="0">
+              Founder & Lead. Established and managed the student-run technology club, organizing hands-on preparation sessions and technical workshops.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+  <!-- main ends here -->
+
+  <footer id="footer">
+    <button class="fas" id="backtotopbutton" onclick="scrolltoTopfunction()">
+      <article aria-label="Back to top">$ cd ..</article>
+    </button>
+    <div class="footer-background">
+      <div class="footer-blob"></div>
+    </div>
+    <div class="footer-foreground">
+      <div class="footercontainer">
+        <div class="two-words">
+          <article tabindex="0" aria-label="My quote">
+            "Code, Contribute, Create."
+          </article>
+        </div>
+        <div class="social-media-container">
+          <div class="getintouch-heading">
+            <article>Get in Touch();</article>
+          </div>
+          <div class="logos">
+            <a href="https://github.com/jayanthcdm" target="_blank" rel="noopener noreferrer" aria-label="My github">
+              <svg viewBox="0 0 496 512" class="SocialHandle">
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" />
+              </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/jayanthnarayanan12" target="_blank" rel="noopener noreferrer" aria-label="My LinkedIn">
+              <svg class="SocialHandle" viewBox="0 0 448 512">
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
+              </svg>
+            </a>
+
+            <a href="mailto:jayanth.cse@outlook.com" target="_blank" aria-label="My email">
+              <svg id="GmailLogo" viewBox="0 0 512 512">
+                <path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-avatar-container">
+          <img src="src/png/footer-avatar-vinod.png" alt="animation-head" class="footer-avatar-img" id="footer-wala-avatar"/>
+          <div class="footer-avatar-face">
+            <div class="footer-avatar-eye footer-left-eye">
+              <div class="footer-pupil"></div>
+            </div>
+            <div class="footer-avatar-eye footer-right-eye">
+              <div class="footer-pupil"></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <article>
+            Built with love (❤️) by Jayanth
+            &#169; 2025
+          </article>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- footer ends here -->
+
+  <script src="main.js"></script>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+  <script>
+    const cursorInner = document.getElementById("cursor-inner");
+    const cursorOuter = document.getElementById("cursor-outer");
+    const links = document.querySelectorAll("a,label,button");
+
+    document.addEventListener("mousemove", function (e) {
+      const posX = e.clientX;
+      const posY = e.clientY;
+
+      cursorInner.style.left = `${posX}px`;
+      cursorInner.style.top = `${posY}px`;
+
+      // cursorOuter.style.left = `${posX}px`;
+      // cursorOuter.style.top = `${posY}px`;
+
+      cursorOuter.animate(
+        {
+          left: `${posX}px`,
+          top: `${posY}px`,
+        },
+        { duration: 500, fill: "forwards" }
+      );
+
+      links.forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          cursorInner.classList.add("hover");
+          cursorOuter.classList.add("hover");
+        });
+        link.addEventListener("mouseleave", () => {
+          cursorInner.classList.remove("hover");
+          cursorOuter.classList.remove("hover");
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
