@@ -80,28 +80,38 @@ What are you doing here?! you sneaky developer...
   <canvas id="starfield"></canvas>
   <noscript>Allow Javascript</noscript>
 
-  <!-- Static Background Black Hole (Gargantua) -->
+  <!-- Static Background Black Hole (Gargantua / Whirlpool) -->
   <div class="bg-blackhole-container" aria-hidden="true">
     <svg width="100%" height="100%" viewBox="0 0 200 200">
       <defs>
-        <!-- Doppler Beaming Accretion Disk Gradients (Hot left side, dim red right side) -->
+        <!-- Doppler Beaming Accretion Disk Gradients (Hot orange left side, space-blue right side) -->
         <linearGradient id="bh-doppler-front" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="rgba(255, 60, 0, 0)"/>
-          <stop offset="12%" stop-color="rgba(255, 120, 0, 0.4)"/>
-          <stop offset="34%" stop-color="rgba(255, 230, 150, 0.95)"/>
-          <stop offset="41%" stop-color="rgba(255, 255, 255, 1)"/>
-          <stop offset="50%" stop-color="rgba(255, 200, 80, 0.9)"/>
-          <stop offset="68%" stop-color="rgba(255, 100, 0, 0.6)"/>
-          <stop offset="100%" stop-color="rgba(200, 40, 0, 0)"/>
+          <stop offset="15%" stop-color="rgba(255, 120, 0, 0.6)"/>
+          <stop offset="35%" stop-color="rgba(255, 220, 80, 0.95)"/>
+          <stop offset="42%" stop-color="rgba(255, 255, 255, 1)"/>
+          <stop offset="52%" stop-color="rgba(0, 220, 255, 0.9)"/>
+          <stop offset="72%" stop-color="rgba(0, 100, 255, 0.6)"/>
+          <stop offset="100%" stop-color="rgba(0, 40, 200, 0)"/>
         </linearGradient>
 
-        <linearGradient id="bh-doppler-halo" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="rgba(255, 60, 0, 0.1)"/>
-          <stop offset="28%" stop-color="rgba(255, 210, 100, 0.75)"/>
-          <stop offset="38%" stop-color="rgba(255, 255, 255, 0.95)"/>
-          <stop offset="52%" stop-color="rgba(255, 160, 20, 0.7)"/>
-          <stop offset="78%" stop-color="rgba(240, 70, 0, 0.4)"/>
-          <stop offset="100%" stop-color="rgba(150, 20, 0, 0.05)"/>
+        <linearGradient id="bh-doppler-halo" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(255, 90, 0, 0.15)"/>
+          <stop offset="30%" stop-color="rgba(255, 210, 100, 0.8)"/>
+          <stop offset="50%" stop-color="rgba(255, 255, 255, 0.95)"/>
+          <stop offset="70%" stop-color="rgba(0, 180, 255, 0.75)"/>
+          <stop offset="100%" stop-color="rgba(0, 50, 200, 0.1)"/>
+        </linearGradient>
+
+        <!-- Relativistic Jet Gradients (White-hot core, magenta/red outer beam) -->
+        <linearGradient id="bh-jet-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(255, 30, 0, 0)"/>
+          <stop offset="30%" stop-color="rgba(255, 60, 100, 0.5)"/>
+          <stop offset="48%" stop-color="rgba(255, 230, 245, 0.9)"/>
+          <stop offset="50%" stop-color="rgba(255, 255, 255, 1)"/>
+          <stop offset="52%" stop-color="rgba(255, 230, 245, 0.9)"/>
+          <stop offset="70%" stop-color="rgba(255, 60, 100, 0.6)"/>
+          <stop offset="100%" stop-color="rgba(255, 30, 0, 0)"/>
         </linearGradient>
 
         <!-- Advanced blur/glow filters to create dust texture and gravitational lensing soft gas -->
@@ -124,29 +134,39 @@ What are you doing here?! you sneaky developer...
       <g filter="url(#ultra-glow)" transform="rotate(-6, 100, 100)">
         <!-- Outer halo -->
         <ellipse cx="99" cy="99" rx="66" ry="66" fill="none" stroke="url(#bh-doppler-halo)" stroke-width="10" opacity="0.8"/>
-        <!-- Inner hot lensed ring -->
+        <!-- Inner lensed ring -->
         <ellipse cx="99.5" cy="99.5" rx="54" ry="54" fill="none" stroke="url(#bh-doppler-halo)" stroke-width="4.5" opacity="0.9"/>
         <!-- Outermost soft warp -->
-        <ellipse cx="98.5" cy="98.5" rx="76" ry="76" fill="none" stroke="rgba(255, 80, 0, 0.15)" stroke-width="14" filter="url(#lens-blur)"/>
+        <ellipse cx="98.5" cy="98.5" rx="76" ry="76" fill="none" stroke="rgba(0, 150, 255, 0.12)" stroke-width="14" filter="url(#lens-blur)"/>
       </g>
 
-      <!-- 2. Dark Event Horizon Sphere (sharp dark shadow) -->
+      <!-- 2. Relativistic Jet Back-beam (shooting down-left, behind event horizon) -->
+      <polygon points="100,100 8,192 18,198 100,100" fill="url(#bh-jet-grad)" opacity="0.75" filter="url(#ultra-glow)"/>
+
+      <!-- 3. Dark Event Horizon Sphere (sharp dark shadow) -->
       <circle cx="100" cy="100" r="34" fill="#010102" filter="drop-shadow(0 0 5px rgba(0, 0, 0, 0.95))"/>
 
-      <!-- 3. Scientific Photon Sphere border (thin bright orbit line just at horizon boundary) -->
+      <!-- 4. Scientific Photon Sphere border (thin bright orbit line just at horizon boundary) -->
       <circle cx="100" cy="100" r="35" fill="none" stroke="rgba(255, 235, 170, 0.45)" stroke-width="0.8" filter="url(#ultra-glow)"/>
 
-      <!-- 4. Front Accretion Disk crossing the horizon (with Doppler asymmetry) -->
-      <g filter="url(#ultra-glow)">
+      <!-- 5. Relativistic Jet Front-beam (shooting up-right, in front of event horizon) -->
+      <polygon points="100,100 192,8 182,2 100,100" fill="url(#bh-jet-grad)" opacity="0.95" filter="url(#ultra-glow)"/>
+
+      <!-- 6. Front Accretion Disk - Spinning Whirlpool Layer! -->
+      <g class="bg-disk-spin" filter="url(#ultra-glow)">
         <!-- Main dust lanes -->
         <ellipse cx="100" cy="100" rx="98" ry="13" fill="url(#bh-doppler-front)" opacity="0.85"/>
         <!-- Hot inner ring core -->
         <ellipse cx="100" cy="100" rx="88" ry="7.5" fill="url(#bh-doppler-front)" opacity="0.95"/>
         <!-- Brightest central line -->
         <line x1="8" y1="100" x2="192" y2="100" stroke="url(#bh-doppler-front)" stroke-width="2"/>
+        
+        <!-- Swirling dust lanes offset for spin effect -->
+        <ellipse cx="100" cy="100" rx="94" ry="10" fill="url(#bh-doppler-front)" opacity="0.7" transform="rotate(15, 100, 100)"/>
+        <ellipse cx="100" cy="100" rx="90" ry="12" fill="url(#bh-doppler-front)" opacity="0.6" transform="rotate(-30, 100, 100)"/>
       </g>
 
-      <!-- 5. Secondary faint warp line mimicking the Einstein ring -->
+      <!-- 7. Secondary faint warp line mimicking the Einstein ring -->
       <ellipse cx="100" cy="100" rx="82" ry="28" fill="none" stroke="rgba(255, 100, 0, 0.2)" stroke-width="2.5" filter="url(#lens-blur)" transform="rotate(8, 100, 100)"/>
     </svg>
   </div>

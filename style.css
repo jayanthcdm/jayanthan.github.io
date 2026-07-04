@@ -2921,7 +2921,7 @@ html, body {
     justify-content: space-between;
     z-index: 10000;
     cursor: pointer;
-    transition: left 2.5s ease-in-out, top 2.5s ease-in-out;
+    transition: left 1.2s cubic-bezier(0.25, 1, 0.5, 1), top 1.2s cubic-bezier(0.25, 1, 0.5, 1);
     pointer-events: auto;
 }
 
@@ -3034,31 +3034,46 @@ html, body {
 }
 
 
-/* Static background blackhole (Gargantua) */
+/* Static background blackhole (Gargantua / Swirling Whirlpool) */
 .bg-blackhole-container {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 650px;
-    height: 650px;
+    width: 750px;
+    height: 750px;
     pointer-events: none;
     z-index: -2; /* Just above canvas background, behind website text/cards */
-    opacity: 0.16;
+    opacity: 0.22; /* More pronounced visual aesthetic as requested */
     transition: opacity 0.5s ease, filter 0.5s ease;
-    filter: drop-shadow(0 0 15px rgba(255, 90, 0, 0.1));
+    filter: drop-shadow(0 0 25px rgba(255, 90, 0, 0.18)) drop-shadow(0 0 45px rgba(0, 150, 255, 0.12));
 }
 
 .light-mode .bg-blackhole-container {
-    opacity: 0.05;
-    filter: saturate(0.6) contrast(1.15) brightness(0.9);
+    opacity: 0.08;
+    filter: saturate(0.7) contrast(1.1) brightness(0.85);
+}
+
+/* Accretion Disk Spin Animation (Whirlpool Effect) */
+.bg-disk-spin {
+    transform-origin: 100px 100px;
+    animation: spin-blackhole-accretion 22s infinite linear;
+}
+
+@keyframes spin-blackhole-accretion {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
 }
 
 /* Hide or shrink on small viewports to prevent interference */
 @media screen and (max-width: 768px) {
     .bg-blackhole-container {
-        width: 380px;
-        height: 380px;
-        opacity: 0.12;
+        width: 440px;
+        height: 440px;
+        opacity: 0.16;
     }
 }

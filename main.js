@@ -207,6 +207,10 @@ Available commands:
   <span class="cmd-highlight">contact</span>        - Show developer contact channels
   <span class="cmd-highlight">neofetch</span>       - Show system information statistics
   <span class="cmd-highlight">themes</span>         - List and switch themes
+  <span class="cmd-highlight">pwd</span>            - Print current working directory
+  <span class="cmd-highlight">ls</span>             - List files in current directory
+  <span class="cmd-highlight">history</span>        - List command execution history
+  <span class="cmd-highlight">roast</span>          - Fire a developer roast & list session roasts
   <span class="cmd-highlight">clear</span>          - Clear terminal screen
   <span class="cmd-highlight">exit</span>           - Scroll down to portfolio details
 `,
@@ -316,6 +320,20 @@ Memory:      <span class="term-cyan">95% (FastAPI/Flask)</span>
 `
 };
 
+const DEVELOPER_ROASTS = [
+  "Your CSS has more `!important` declarations than your life has priorities.",
+  "JavaScript developers be like: 'It works on my machine!' Yeah, because your machine is running Node v20 and your production server is a potato running CentOS 6.",
+  "Why write unit tests when you can let your users test in production for free?",
+  "You spent 3 days setting up Webpack, Vite, and Babel just to render a button that says 'Click Me'.",
+  "Git commit history: 'fixed bug', 'fixed bug again', 'please work', 'jsdlkfjsldk', 'actually fixed bug'.",
+  "HTML is a programming language... said no one who ever got a job.",
+  "Your database queries are so slow, they qualify as carbon sequestration.",
+  "You copy-paste from StackOverflow so much, your keyboard's Ctrl+C and Ctrl+V keys are begging for mercy.",
+  "You're writing a Single Page Application that takes 12 seconds to load 4 paragraphs of text. Web performance is weeping.",
+  "Docker container size: 1.2 GB. App inside: a 4KB script that prints 'Hello World'."
+];
+let sessionRoasts = [];
+
 let commandHistory = [];
 let historyIndex = -1;
 
@@ -349,6 +367,54 @@ function processCommand(rawInput) {
 
   if (lowerInput === "clear") {
     terminalLines.innerHTML = "";
+    return;
+  }
+
+  if (lowerInput === "pwd") {
+    responseLine.innerHTML = "/home/jayanth/portfolio";
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
+    return;
+  }
+
+  if (lowerInput === "ls") {
+    responseLine.innerHTML = `
+      drwxr-xr-x  2 guest  staff   4096 Jul  4 18:31 <span class="term-cyan">src</span>/
+      -rw-r--r--  1 guest  staff  51328 Jul  4 18:31 <span class="term-green">index.html</span>
+      -rw-r--r--  1 guest  staff  24588 Jul  4 18:31 <span class="term-green">main.js</span>
+      -rw-r--r--  1 guest  staff    101 Jul  4 18:31 robots.txt
+      -rw-r--r--  1 guest  staff    299 Jul  4 18:31 sitemap.xml
+      -rw-r--r--  1 guest  staff  63218 Jul  4 18:31 <span class="term-green">style.css</span>
+    `.trim().replace(/\n/g, "<br>").replace(/  /g, "&nbsp;&nbsp;");
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
+    return;
+  }
+
+  if (lowerInput === "history") {
+    let histStr = "Command History:<br>";
+    commandHistory.forEach((cmd, idx) => {
+      histStr += `&nbsp;&nbsp;${idx + 1}. <span class="cmd-highlight">${cmd}</span><br>`;
+    });
+    responseLine.innerHTML = histStr;
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
+    return;
+  }
+
+  if (lowerInput === "roast") {
+    const selectedRoast = DEVELOPER_ROASTS[Math.floor(Math.random() * DEVELOPER_ROASTS.length)];
+    sessionRoasts.push(selectedRoast);
+    
+    let roastOutput = `<span style="color: #ff5555; font-weight: bold;">🔥 ROAST:</span> "${selectedRoast}"<br><br>`;
+    roastOutput += `<span style="color: var(--color-light-blue); font-weight: bold;">--- Session Roast History ---</span><br>`;
+    sessionRoasts.forEach((r, idx) => {
+      roastOutput += `&nbsp;&nbsp;${idx + 1}. "${r}"<br>`;
+    });
+    
+    responseLine.innerHTML = roastOutput;
+    terminalLines.appendChild(responseLine);
+    scrollTerminalToBottom();
     return;
   }
 
@@ -630,6 +696,8 @@ function initTarsRobot() {
   tars.style.left = `${tarsX}px`;
   tars.style.top = `${tarsY}px`;
   
+  let wanderTimeout = null;
+
   function wander() {
     const pad = 100;
     const targetX = Math.random() * (window.innerWidth - pad * 2) + pad;
@@ -638,6 +706,9 @@ function initTarsRobot() {
     tars.classList.add("tars-walking");
     tars.style.left = `${targetX}px`;
     tars.style.top = `${targetY}px`;
+    
+    tarsX = targetX;
+    tarsY = targetY;
     
     setTimeout(() => {
       tars.classList.remove("tars-walking");
@@ -648,10 +719,68 @@ function initTarsRobot() {
       }
     }, 2500);
     
-    setTimeout(wander, Math.random() * 4000 + 8000);
+    wanderTimeout = setTimeout(wander, Math.random() * 4000 + 8000);
   }
   
-  setTimeout(wander, 3000);
+  // TARS cursor click surfing behavior
+  document.addEventListener("click", (e) => {
+    // Ignore click if it's on TARS, links, buttons, inputs, terminal, or navbar
+    if (e.target.closest("#tars-robot") || 
+        e.target.closest("a") || 
+        e.target.closest("button") || 
+        e.target.closest("input") || 
+        e.target.closest("textarea") ||
+        e.target.closest("#terminal-container") ||
+        e.target.closest(".navbar") ||
+        e.target.closest("#backtotopbutton")) {
+      return;
+    }
+    
+    // Move TARS to the click position
+    const targetX = e.clientX - 22; // Offset for center of TARS (width 44px / 2)
+    const targetY = e.clientY - 28; // Offset for center of TARS (height 56px / 2)
+    
+    tars.classList.add("tars-walking");
+    tars.style.left = `${targetX}px`;
+    tars.style.top = `${targetY}px`;
+    
+    tarsX = targetX;
+    tarsY = targetY;
+    
+    // Temporarily pulse custom cursor color
+    const cursorDot = document.getElementById("cursor-inner");
+    if (cursorDot) {
+      cursorDot.style.background = "#00f5d4";
+      setTimeout(() => cursorDot.style.background = "", 1000);
+    }
+    
+    // Reschedule automatic wandering
+    if (wanderTimeout) {
+      clearTimeout(wanderTimeout);
+    }
+    wanderTimeout = setTimeout(wander, Math.random() * 4000 + 9000);
+    
+    // Play sound click synth
+    playClickSound();
+    
+    // Speak positioning quote occasionally
+    if (Math.random() < 0.35) {
+      const walkQuotes = [
+        "Surfing to target sector.",
+        "Repositioning coordinates.",
+        "Moving to cursor signal.",
+        "Navigating click vectors.",
+        "Alignment parameters set."
+      ];
+      speak(walkQuotes[Math.floor(Math.random() * walkQuotes.length)]);
+    }
+    
+    setTimeout(() => {
+      tars.classList.remove("tars-walking");
+    }, 1200);
+  });
+  
+  wanderTimeout = setTimeout(wander, 3000);
 }
 
 window.addEventListener("load", initTarsRobot);
